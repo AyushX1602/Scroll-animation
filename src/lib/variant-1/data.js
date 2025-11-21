@@ -1,5 +1,3 @@
-import type { Perspective } from './types';
-
 export const images = [
   './img/img1.webp',
   './img/img2.webp',
@@ -15,24 +13,24 @@ export const images = [
   './img/img12.webp',
 ];
 
-export const perspectives: Perspective[] = [
+export const perspectives = [
   {
-    title: 'Immersive experiences',
-    description: 'Where creativity comes to life',
+    title: 'Reviews Analytics',
+    description: 'Transform feedback into actionable insights',
     position: 'top',
   },
   {
-    title: 'Infinite Perspective',
-    description: 'Explore new dimensions',
+    title: 'Real-Time Insights',
+    description: 'Monitor your reputation at a glance',
     position: 'center',
   },
   {
-    title: 'Inside the Universe',
-    description: 'Immerse yourself in the extraordinary',
+    title: 'Data-Driven Decisions',
+    description: 'Understand what your customers really think',
     position: 'center',
   },
   {
-    title: 'Cinematic GSAP Scroll Experiences',
+    title: 'Elevate Your Brand',
     position: 'bottom',
   },
 ];

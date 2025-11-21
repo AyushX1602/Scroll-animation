@@ -1,17 +1,9 @@
-import { Geometry, type OGLRenderingContext } from 'ogl';
-import type { CylinderConfig, ParticleConfig, Perspective } from './types';
+import { Geometry } from 'ogl';
 
 /**
  * Draws an image with object-fit: cover behavior on a canvas
  */
-export function drawImageCover(
-  ctx: CanvasRenderingContext2D,
-  img: HTMLImageElement,
-  x: number,
-  y: number,
-  w: number,
-  h: number
-) {
+export function drawImageCover(ctx, img, x, y, w, h) {
   const imgRatio = img.naturalWidth / img.naturalHeight;
   const canvasRatio = w / h;
 
@@ -38,7 +30,7 @@ export function drawImageCover(
 /**
  * Returns Tailwind classes for positioning text based on perspective position
  */
-export function getPositionClasses(position: Perspective['position']): string {
+export function getPositionClasses(position) {
   switch (position) {
     case 'top':
       return 'top-20 left-1/2 -translate-x-1/2 max-md:top-[25vh]';
@@ -64,12 +56,12 @@ export function getPositionClasses(position: Perspective['position']): string {
 /**
  * Creates cylinder geometry with positions, UVs, and indices
  */
-export function createCylinderGeometry(gl: WebGLRenderingContext, config: CylinderConfig) {
+export function createCylinderGeometry(gl, config) {
   const { radius, height, radialSegments, heightSegments } = config;
 
-  const positions: number[] = [];
-  const uvs: number[] = [];
-  const indices: number[] = [];
+  const positions = [];
+  const uvs = [];
+  const indices = [];
 
   for (let y = 0; y <= heightSegments; y++) {
     const v = y / heightSegments;
@@ -99,7 +91,7 @@ export function createCylinderGeometry(gl: WebGLRenderingContext, config: Cylind
     }
   }
 
-  return new Geometry(gl as unknown as OGLRenderingContext, {
+  return new Geometry(gl, {
     position: { size: 3, data: new Float32Array(positions) },
     uv: { size: 2, data: new Float32Array(uvs) },
     index: { data: new Uint16Array(indices) },
@@ -109,15 +101,10 @@ export function createCylinderGeometry(gl: WebGLRenderingContext, config: Cylind
 /**
  * Creates curved line geometry for a single particle
  */
-export function createParticleGeometry(
-  gl: WebGLRenderingContext,
-  config: ParticleConfig,
-  index: number,
-  height: number
-) {
+export function createParticleGeometry(gl, config, index, height) {
   const { numParticles, particleRadius, segments, angleSpan } = config;
 
-  const linePositions: number[] = [];
+  const linePositions = [];
   const startAngle = (index / numParticles) * Math.PI * 2;
 
   // First half goes to top, second half goes to bottom
@@ -136,7 +123,7 @@ export function createParticleGeometry(
   }
 
   return {
-    geometry: new Geometry(gl as unknown as OGLRenderingContext, {
+    geometry: new Geometry(gl, {
       position: { size: 3, data: new Float32Array(linePositions) },
     }),
     userData: {

@@ -1,33 +1,13 @@
 'use client';
 
-import { Link } from 'react-router-dom';
-
-interface CodropsFrameProps {
-  demoTitle?: string;
-  articleUrl?: string;
-  githubUrl?: string;
-  hubUrl?: string;
-  demos?: Array<{
-    label: string;
-    href: string;
-    current?: boolean;
-  }>;
-  tags?: string[];
-  tagsLink?: string[];
-}
-
 export function CodropsFrame({
   demoTitle = '',
   articleUrl = 'https://tympanus.net/codrops/?p=103299',
   githubUrl = 'https://github.com/JosephASG/codrops-cinematic-scroll-animations',
   hubUrl = 'https://tympanus.net/codrops/hub',
-  demos = [
-    { label: 'Demo 1', href: '#', current: true },
-    { label: 'Demo 2', href: '#', current: false },
-  ],
   tags = ['gsap', 'scrolltrigger', 'ogl', 'webgl', '3d'],
   tagsLink = [],
-}: CodropsFrameProps) {
+}) {
   return (
     <>
       {/* Codrops Frame Header */}
@@ -36,34 +16,22 @@ export function CodropsFrame({
         <div className="flex flex-col gap-2  max-md:gap-4 pointer-events-auto">
           <div className="flex items-center gap-6 max-md:flex-col">
             <h1 className="text-l max-w-sm leading-tight max-md:text-center">{demoTitle}</h1>
-            {/* Demos navigation */}
-            <nav className="flex gap-4 pointer-events-auto max-md:mt-4">
-              {demos.map((demo, index) => (
-                <Link
-                  key={index}
-                  to={demo.href}
-                  className={`text-s hover:underline ${demo.current ? 'underline' : ''}`}
-                >
-                  {demo.label}
-                </Link>
-              ))}
-            </nav>
           </div>
           <div className="flex gap-4 text-s max-md:justify-center">
             {articleUrl && (
-              <Link to={articleUrl} className="hover:underline">
+              <a href={articleUrl} className="hover:underline" target="_blank" rel="noopener noreferrer">
                 Tutorial
-              </Link>
+              </a>
             )}
             {githubUrl && (
-              <Link to={githubUrl} className="hover:underline">
+              <a href={githubUrl} className="hover:underline" target="_blank" rel="noopener noreferrer">
                 Code
-              </Link>
+              </a>
             )}
             {hubUrl && (
-              <Link to={hubUrl} className="hover:underline">
+              <a href={hubUrl} className="hover:underline" target="_blank" rel="noopener noreferrer">
                 All demos
-              </Link>
+              </a>
             )}
           </div>
         </div>

@@ -2,13 +2,7 @@
 
 import { useEffect, useState } from "react"
 
-interface LoaderProps {
-    isLoading: boolean
-    className?: string
-    classNameLoader?: string
-}
-
-export default function Loader({ isLoading, className, classNameLoader }: LoaderProps) {
+export default function Loader({ isLoading, className, classNameLoader }) {
     const [show, setShow] = useState(true)
 
     useEffect(() => {

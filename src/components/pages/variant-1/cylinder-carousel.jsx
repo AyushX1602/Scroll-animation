@@ -7,17 +7,15 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { CustomEase } from 'gsap/CustomEase';
 import { ScrollSmoother } from 'gsap/ScrollSmoother';
 
-import type { CameraAnimation, ParticleMesh } from '@/lib/variant-1/types';
-import { images, perspectives, cylinderConfig, particleConfig, imageConfig } from '@/lib/variant-1/data';
+import { images, perspectives, cylinderConfig, particleConfig, imageConfig } from '@/lib/variant-1/data.js';
 import {
   drawImageCover,
   getPositionClasses,
   createCylinderGeometry,
   createParticleGeometry,
-} from '@/lib/variant-1/utils';
-import { cylinderVertex, cylinderFragment, particleVertex, particleFragment } from '@/lib/variant-1/shaders';
-import Loader from '@/components/loader';
-import { CodropsFrame } from '@/components/codrops-frame';
+} from '@/lib/variant-1/utils.js';
+import { cylinderVertex, cylinderFragment, particleVertex, particleFragment } from '@/lib/variant-1/shaders.js';
+import Loader from '@/components/loader.jsx';
 
 if (typeof window !== 'undefined') {
   gsap.registerPlugin(ScrollTrigger, CustomEase, ScrollSmoother);
@@ -31,17 +29,17 @@ if (typeof window !== 'undefined') {
 export function CylinderCarousel() {
   document.title = 'Cinematic Scroll Animations | Codrops | Demo 1';
   const [isLoading, setIsLoading] = useState(true);
-  const canvasRef = useRef<HTMLCanvasElement>(null);
-  const containerRef = useRef<HTMLDivElement>(null);
-  const smoothWrapperRef = useRef<HTMLDivElement>(null);
-  const smoothContentRef = useRef<HTMLDivElement>(null);
-  const textRefs = useRef<(HTMLDivElement | null)[]>([]);
-  const rendererRef = useRef<Renderer | null>(null);
-  const sceneRef = useRef<Transform | null>(null);
-  const cameraRef = useRef<Camera | null>(null);
-  const cylinderRef = useRef<Mesh | null>(null);
-  const cameraAnimRef = useRef<CameraAnimation>({ x: 0, y: 0, z: 8, rotY: 0 });
-  const particlesRef = useRef<ParticleMesh[]>([]);
+  const canvasRef = useRef(null);
+  const containerRef = useRef(null);
+  const smoothWrapperRef = useRef(null);
+  const smoothContentRef = useRef(null);
+  const textRefs = useRef([]);
+  const rendererRef = useRef(null);
+  const sceneRef = useRef(null);
+  const cameraRef = useRef(null);
+  const cylinderRef = useRef(null);
+  const cameraAnimRef = useRef({ x: 0, y: 0, z: 8, rotY: 0 });
+  const particlesRef = useRef([]);
   const lastRotationRef = useRef(0);
   const velocityRef = useRef(0);
   const momentumRef = useRef(0);
@@ -72,7 +70,6 @@ export function CylinderCarousel() {
 
     const getResponsiveDimensions = () => {
       const width = window.innerWidth;
-      // const height = window.innerHeight
       const isMobile = width < 768;
       const isTablet = width >= 768 && width < 1024;
 
@@ -109,7 +106,7 @@ export function CylinderCarousel() {
     const maxTextureSize = gl.getParameter(gl.MAX_TEXTURE_SIZE);
 
     const canvas = document.createElement('canvas');
-    const ctx = canvas.getContext('2d')!;
+    const ctx = canvas.getContext('2d');
     const numImages = images.length;
 
     const totalWidthOriginal = imageConfig.width * numImages;
@@ -121,7 +118,7 @@ export function CylinderCarousel() {
     canvas.height = Math.floor(heightOriginal * scale);
 
     let loadedImages = 0;
-    const imageElements: HTMLImageElement[] = [];
+    const imageElements = [];
 
     const circumference = 2 * Math.PI * cylinderConfig.radius;
     const textureAspectRatio = imageConfig.height / (imageConfig.width * images.length);
@@ -167,21 +164,17 @@ export function CylinderCarousel() {
         if (loadedImages === numImages) {
           // Draw all images to canvas
           imageElements.forEach((img, i) => {
-            // Calculamos el ancho y alto ajustados por la escala
             const drawWidth = Math.floor(imageConfig.width * scale);
             const drawHeight = Math.floor(imageConfig.height * scale);
-
-            // Calculamos la posición X ajustada
             const xPos = i * drawWidth;
 
-            // Llamamos a tu función de utils.ts con los nuevos valores
             drawImageCover(
               ctx,
               img,
-              xPos,      // x
-              0,         // y
-              drawWidth, // w
-              drawHeight // h
+              xPos,
+              0,
+              drawWidth,
+              drawHeight
             );
           });
 
@@ -330,7 +323,7 @@ export function CylinderCarousel() {
               geometry: lineGeometry,
               program: lineProgram,
               mode: gl.LINE_STRIP,
-            }) as ParticleMesh;
+            });
 
             particle.userData = userData;
             particle.setParent(scene);
@@ -364,7 +357,7 @@ export function CylinderCarousel() {
                 const userData = particle.userData;
 
                 const targetOpacity = isRotating ? Math.min(speed * 3, 0.95) : 0;
-                const currentOpacity = particle.program.uniforms.uOpacity.value as number;
+                const currentOpacity = particle.program.uniforms.uOpacity.value;
                 particle.program.uniforms.uOpacity.value = currentOpacity + (targetOpacity - currentOpacity) * 0.15;
 
                 if (isRotating) {
@@ -373,7 +366,7 @@ export function CylinderCarousel() {
                   userData.baseAngle = newBaseAngle;
 
                   const segments = particleConfig.segments;
-                  const positions = particle.geometry.attributes.position.data as Float32Array;
+                  const positions = particle.geometry.attributes.position.data;
 
                   for (let j = 0; j <= segments; j++) {
                     const t = j / segments;
@@ -412,24 +405,6 @@ export function CylinderCarousel() {
   return (
     <>
       <Loader isLoading={isLoading} className="bg-[#000]" classNameLoader="bg-[#fff]" />
-
-      <CodropsFrame
-        demoTitle="Cinematic 3D Scroll Experiences with GSAP"
-        articleUrl="https://tympanus.net/codrops/?p=103299"
-        githubUrl="https://github.com/JosephASG/codrops-cinematic-scroll-animations"
-        demos={[
-          { label: 'Demo 1', href: '/', current: true },
-          { label: 'Demo 2', href: '/variant-2', current: false },
-        ]}
-        tags={['gsap', 'ogl', 'webgl', 'scroll', '3d']}
-        tagsLink={[
-          'https://tympanus.net/codrops/hub/tag/gsap/',
-          'https://tympanus.net/codrops/hub/tag/ogl/',
-          'https://tympanus.net/codrops/hub/tag/webgl/',
-          'https://tympanus.net/codrops/hub/tag/scroll/',
-          'https://tympanus.net/codrops/hub/tag/3d/',
-        ]}
-      />
 
       <div className="fixed inset-0 w-full h-screen z-0">
         <canvas ref={canvasRef} className="w-full h-full" style={{ display: 'block' }} />
